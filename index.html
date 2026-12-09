@@ -1175,11 +1175,78 @@
       transition: transform 0.14s ease;
     }
 
-    .avatar-opt-btn.selected {
+        .avatar-opt-btn.selected {
       border-color: var(--primary);
       background: var(--primary-light);
       transform: scale(1.08);
       box-shadow: 0 4px 10px rgba(255, 84, 158, 0.22);
+    }
+
+    .avatar-photo-img {
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(42, 32, 59, 0.14);
+      display: block;
+    }
+
+    .avatar-hero-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .studio-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .studio-tab {
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .studio-tab.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .studio-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      justify-content: center;
+    }
+
+    .studio-swatch {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(42, 32, 59, 0.14);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .studio-swatch.selected {
+      transform: scale(1.16);
+      outline: 3px solid var(--primary);
     }
 
     .empty-state {
@@ -1553,7 +1620,34 @@
         <label class="form-label">New 4-Digit PIN</label>
         <input type="tel" inputmode="numeric" maxlength="4" id="resetNewPinInput" class="mini-pin-input" placeholder="0000" />
       </div>
-      <button type="button" class="btn btn-primary" id="confirmResetPinBtn" style="width: 100%; padding: 13px; font-size: 16px;">Save New PIN</button>
+            <button type="button" class="btn btn-primary" id="confirmResetPinBtn" style="width: 100%; padding: 13px; font-size: 16px;">Save New PIN</button>
+    </div>
+  </div>
+
+  <!-- HIDDEN AVATAR PHOTO PICKER -->
+  <input type="file" id="avatarPhotoInput" accept="image/*" style="display: none;" />
+
+  <!-- KAWAII AVATAR STUDIO MODAL -->
+  <div class="modal-backdrop" id="avatarStudioModal" style="z-index: 210;">
+    <div class="modal-box" style="max-width: 470px; text-align: center;">
+      <button class="modal-close" id="closeAvatarStudioBtn"></button>
+      <h2 class="section-heading" id="avatarStudioHeading" style="justify-content: center; margin-bottom: 4px;"></h2>
+      <p style="color: var(--text-muted); font-weight: 700; font-size: 13.5px; margin: 0 0 12px;">
+        Mix and match to design your own cute squishy avatar!
+      </p>
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 14px;">
+        <div id="studioPreviewBox" style="padding: 6px; border-radius: 50%; background: var(--surface-soft); border: 3px solid var(--border); box-shadow: var(--shadow-md);"></div>
+        <button type="button" class="btn btn-soft btn-sm" id="studioRandomBtn" style="flex: initial;"></button>
+      </div>
+
+      <div class="studio-tabs" id="studioTabs"></div>
+      <div id="studioOptionsBox" style="min-height: 92px; padding: 10px; background: var(--surface-soft); border: 2px solid var(--border); border-radius: 18px; margin-bottom: 16px;"></div>
+
+      <div style="display: flex; gap: 10px;">
+        <button type="button" class="btn btn-soft" id="cancelAvatarStudioBtn" style="flex: 1;">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveAvatarStudioBtn" style="flex: 1.4; padding: 13px; font-size: 16px;"></button>
+      </div>
     </div>
   </div>
 
@@ -1853,17 +1947,266 @@
         <circle cx="20" cy="12" r="2.8" fill="#FF477E"/>
       </svg></span>`,
 
-      avatar_star: (sz = 26) => `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 40 40" width="${sz}" height="${sz}">
+            avatar_star: (sz = 26) => `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 40 40" width="${sz}" height="${sz}">
         <circle cx="20" cy="20" r="19" fill="#E6F4FF"/>
         <path d="M20 7l3.8 7.8 8.6 1.2-6.2 6 1.5 8.5L20 26.5l-7.7 4 1.5-8.5-6.2-6 8.6-1.2z" fill="#FFB82E"/>
         <circle cx="17.5" cy="20" r="1.4" fill="#2A203B"/>
         <circle cx="22.5" cy="20" r="1.4" fill="#2A203B"/>
+      </svg></span>`,
+
+      avatar_axolotl: (sz = 26) => `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 40 40" width="${sz}" height="${sz}">
+        <circle cx="20" cy="20" r="19" fill="#FFE6F4"/>
+        <ellipse cx="8" cy="18" rx="4" ry="2.2" fill="#FF549E"/>
+        <ellipse cx="7" cy="23" rx="4.5" ry="2.2" fill="#FF549E"/>
+        <ellipse cx="32" cy="18" rx="4" ry="2.2" fill="#FF549E"/>
+        <ellipse cx="33" cy="23" rx="4.5" ry="2.2" fill="#FF549E"/>
+        <ellipse cx="20" cy="22" rx="11.5" ry="10" fill="#FFB3D9"/>
+        <circle cx="15.5" cy="21" r="1.7" fill="#2A203B"/>
+        <circle cx="24.5" cy="21" r="1.7" fill="#2A203B"/>
+        <path d="M18 24.5q2 2.2 4 0" stroke="#2A203B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      </svg></span>`,
+
+      avatar_frog: (sz = 26) => `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 40 40" width="${sz}" height="${sz}">
+        <circle cx="20" cy="20" r="19" fill="#E3FCEB"/>
+        <circle cx="14" cy="13" r="5" fill="#5CE082"/>
+        <circle cx="26" cy="13" r="5" fill="#5CE082"/>
+        <circle cx="14" cy="13" r="2.2" fill="#2A203B"/>
+        <circle cx="26" cy="13" r="2.2" fill="#2A203B"/>
+        <ellipse cx="20" cy="23" rx="12" ry="9.5" fill="#5CE082"/>
+        <ellipse cx="13.5" cy="23.5" rx="2.3" ry="1.4" fill="#FF87BE"/>
+        <ellipse cx="26.5" cy="23.5" rx="2.3" ry="1.4" fill="#FF87BE"/>
+        <path d="M16.5 24q3.5 3 7 0" stroke="#2A203B" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+      </svg></span>`,
+
+      avatar_bear: (sz = 26) => `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 40 40" width="${sz}" height="${sz}">
+        <circle cx="20" cy="20" r="19" fill="#FFF3E0"/>
+        <circle cx="11.5" cy="13" r="4.5" fill="#C68B59"/>
+        <circle cx="28.5" cy="13" r="4.5" fill="#C68B59"/>
+        <circle cx="20" cy="22.5" r="11" fill="#D99B66"/>
+        <ellipse cx="20" cy="25" rx="4.5" ry="3.3" fill="#FFF4E4"/>
+        <circle cx="16" cy="20.5" r="1.6" fill="#2A203B"/>
+        <circle cx="24" cy="20.5" r="1.6" fill="#2A203B"/>
+        <circle cx="20" cy="24" r="1.5" fill="#5C3A21"/>
+      </svg></span>`,
+
+      avatar_fox: (sz = 26) => `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 40 40" width="${sz}" height="${sz}">
+        <circle cx="20" cy="20" r="19" fill="#FFF0E5"/>
+        <polygon points="10,20 12,8 19,15" fill="#FF7A3D"/>
+        <polygon points="30,20 28,8 21,15" fill="#FF7A3D"/>
+        <ellipse cx="20" cy="23" rx="11.5" ry="10" fill="#FF7A3D"/>
+        <path d="M9 23q5 7 11 4q6 3 11-4q-3 9-11 9q-8 0-11-9z" fill="#FFFFFF"/>
+        <circle cx="16" cy="21" r="1.6" fill="#2A203B"/>
+        <circle cx="24" cy="21" r="1.6" fill="#2A203B"/>
+        <circle cx="20" cy="24.5" r="1.6" fill="#2A203B"/>
+      </svg></span>`,
+
+      avatar_boba: (sz = 26) => `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 40 40" width="${sz}" height="${sz}">
+        <circle cx="20" cy="20" r="19" fill="#F3ECFF"/>
+        <rect x="21" y="6" width="3.5" height="9" rx="1.5" transform="rotate(14 22 10)" fill="#FF549E"/>
+        <path d="M12 15h16l-2 17a2 2 0 0 1-2 1.8h-8a2 2 0 0 1-2-1.8z" fill="#F5CFA0"/>
+        <rect x="11" y="13.5" width="18" height="3.2" rx="1.6" fill="#8763FF"/>
+        <circle cx="16.5" cy="21.5" r="1.4" fill="#2A203B"/>
+        <circle cx="23.5" cy="21.5" r="1.4" fill="#2A203B"/>
+        <circle cx="16" cy="29" r="1.8" fill="#4A2C2A"/>
+        <circle cx="20" cy="30" r="1.8" fill="#4A2C2A"/>
+        <circle cx="24" cy="29" r="1.8" fill="#4A2C2A"/>
+      </svg></span>`,
+
+      avatar_dino: (sz = 26) => `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 40 40" width="${sz}" height="${sz}">
+        <circle cx="20" cy="20" r="19" fill="#E0FBF6"/>
+        <polygon points="18,11 20,6 22,11" fill="#FFB82E"/>
+        <polygon points="12,14 13,9 16,12" fill="#FFB82E"/>
+        <polygon points="28,14 27,9 24,12" fill="#FFB82E"/>
+        <ellipse cx="20" cy="23" rx="11.5" ry="10.5" fill="#38D3B3"/>
+        <circle cx="16" cy="22" r="1.7" fill="#2A203B"/>
+        <circle cx="24" cy="22" r="1.7" fill="#2A203B"/>
+        <ellipse cx="13.5" cy="24.5" rx="2" ry="1.3" fill="#FF87BE"/>
+        <ellipse cx="26.5" cy="24.5" rx="2" ry="1.3" fill="#FF87BE"/>
+        <path d="M18 25.5q2 2 4 0" stroke="#2A203B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
       </svg></span>`
     };
 
-    const AVATAR_KEYS = ['avatar_unicorn', 'avatar_cat', 'avatar_bunny', 'avatar_panda', 'avatar_cupcake', 'avatar_star'];
+    const AVATAR_KEYS = [
+      'avatar_unicorn', 'avatar_cat', 'avatar_bunny', 'avatar_panda',
+      'avatar_cupcake', 'avatar_star', 'avatar_axolotl', 'avatar_frog',
+      'avatar_bear', 'avatar_fox', 'avatar_boba', 'avatar_dino'
+    ];
+
+    const STUDIO_CONFIG = {
+      bg: ['#FFE0F0', '#D9F7F0', '#EDE7FF', '#FFF1D6', '#E0F2FF', '#FFE6DC'],
+      skin: [
+        { name: 'Cream', fill: '#FFFDF9' },
+        { name: 'Berry', fill: '#FFC2DF' },
+        { name: 'Mint', fill: '#B8F5E6' },
+        { name: 'Lavender', fill: '#DFD4FF' },
+        { name: 'Honey', fill: '#F3C697' },
+        { name: 'Peach', fill: '#FFD1BA' },
+        { name: 'Sunny', fill: '#FFF0A8' },
+        { name: 'Sky', fill: '#C7EAFF' }
+      ],
+      ears: ['Round', 'Bunny', 'Kitty', 'Bear', 'Unicorn', 'Axolotl', 'Frog Hood', 'Dino'],
+      eyes: ['Sparkle', 'Happy', 'Starry', 'Wink', 'Lashes', 'Hearts'],
+      mouth: ['Smile', 'Kitty :3', 'Big Yay', 'Blepp', 'Lil O'],
+      acc: ['None', 'Pink Bow', 'Crown', 'Daisy', 'Star Specs', 'Halo', 'Party Hat', 'Headphones']
+    };
+
+    function parseCustomAvatar(key) {
+      const defaults = [0, 0, 1, 0, 0, 1];
+      if (!key || !key.startsWith('custom:')) return defaults;
+      const parts = key.slice(7).split('-').map(n => parseInt(n, 10));
+      return defaults.map((d, i) => (Number.isFinite(parts[i]) ? parts[i] : d));
+    }
+
+    function encodeCustomAvatar(arr) {
+      return 'custom:' + arr.join('-');
+    }
+
+    function buildCustomAvatarSvg(key, sz = 26) {
+      const [bgIdx, skinIdx, earsIdx, eyesIdx, mouthIdx, accIdx] = parseCustomAvatar(key);
+      const bg = STUDIO_CONFIG.bg[bgIdx] || STUDIO_CONFIG.bg[0];
+      const skin = (STUDIO_CONFIG.skin[skinIdx] || STUDIO_CONFIG.skin[0]).fill;
+
+      let backLayer = '';
+      if (earsIdx === 1) {
+        backLayer = `
+          <rect x="24" y="6" width="9" height="26" rx="4.5" fill="${skin}"/>
+          <rect x="26.5" y="10" width="4" height="17" rx="2" fill="#FF9EC4"/>
+          <rect x="47" y="6" width="9" height="26" rx="4.5" fill="${skin}"/>
+          <rect x="49.5" y="10" width="4" height="17" rx="2" fill="#FF9EC4"/>`;
+      } else if (earsIdx === 2) {
+        backLayer = `
+          <polygon points="18,38 22,12 36,26" fill="${skin}"/>
+          <polygon points="21,33 23.5,17 32,26" fill="#FF9EC4"/>
+          <polygon points="62,38 58,12 44,26" fill="${skin}"/>
+          <polygon points="59,33 56.5,17 48,26" fill="#FF9EC4"/>`;
+      } else if (earsIdx === 3) {
+        backLayer = `
+          <circle cx="22" cy="23" r="9.5" fill="${skin}"/>
+          <circle cx="22" cy="23" r="5" fill="#FF9EC4"/>
+          <circle cx="58" cy="23" r="9.5" fill="${skin}"/>
+          <circle cx="58" cy="23" r="5" fill="#FF9EC4"/>`;
+      } else if (earsIdx === 4) {
+        backLayer = `
+          <polygon points="40,5 33,25 47,25" fill="#FFD147"/>
+          <path d="M35 20h10M37 14h6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>`;
+      } else if (earsIdx === 5) {
+        backLayer = `
+          <ellipse cx="14" cy="34" rx="7" ry="3.5" fill="#FF549E"/>
+          <ellipse cx="12" cy="43" rx="8" ry="3.5" fill="#FF549E"/>
+          <ellipse cx="14" cy="52" rx="7" ry="3.5" fill="#FF549E"/>
+          <ellipse cx="66" cy="34" rx="7" ry="3.5" fill="#FF549E"/>
+          <ellipse cx="68" cy="43" rx="8" ry="3.5" fill="#FF549E"/>
+          <ellipse cx="66" cy="52" rx="7" ry="3.5" fill="#FF549E"/>`;
+      } else if (earsIdx === 6) {
+        backLayer = `
+          <circle cx="27" cy="23" r="8.5" fill="${skin}"/>
+          <circle cx="27" cy="23" r="4.5" fill="#FFFFFF"/>
+          <circle cx="27" cy="23" r="2.4" fill="#2A203B"/>
+          <circle cx="53" cy="23" r="8.5" fill="${skin}"/>
+          <circle cx="53" cy="23" r="4.5" fill="#FFFFFF"/>
+          <circle cx="53" cy="23" r="2.4" fill="#2A203B"/>`;
+      } else if (earsIdx === 7) {
+        backLayer = `
+          <polygon points="36,24 40,12 44,24" fill="#FFB82E"/>
+          <polygon points="24,28 26,17 32,25" fill="#2AC9A9"/>
+          <polygon points="56,28 54,17 48,25" fill="#2AC9A9"/>`;
+      }
+
+      let eyesLayer = '';
+      if (eyesIdx === 0) {
+        eyesLayer = `
+          <circle cx="31" cy="41" r="3.6" fill="#2A203B"/><circle cx="32.2" cy="39.8" r="1.3" fill="#FFFFFF"/>
+          <circle cx="49" cy="41" r="3.6" fill="#2A203B"/><circle cx="50.2" cy="39.8" r="1.3" fill="#FFFFFF"/>`;
+      } else if (eyesIdx === 1) {
+        eyesLayer = `
+          <path d="M27 42 Q31 36 35 42" stroke="#2A203B" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <path d="M45 42 Q49 36 53 42" stroke="#2A203B" stroke-width="2.8" stroke-linecap="round" fill="none"/>`;
+      } else if (eyesIdx === 2) {
+        eyesLayer = `
+          <path d="M31 36l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#FFB82E" stroke="#2A203B" stroke-width="1"/>
+          <path d="M49 36l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#FFB82E" stroke="#2A203B" stroke-width="1"/>`;
+      } else if (eyesIdx === 3) {
+        eyesLayer = `
+          <circle cx="31" cy="41" r="3.6" fill="#2A203B"/><circle cx="32.2" cy="39.8" r="1.3" fill="#FFFFFF"/>
+          <path d="M45 41 Q49 36.5 53 41" stroke="#2A203B" stroke-width="2.8" stroke-linecap="round" fill="none"/>`;
+      } else if (eyesIdx === 4) {
+        eyesLayer = `
+          <path d="M25 39l2.5 1.5M26 42l2.5 0.5M55 39l-2.5 1.5M54 42l-2.5 0.5" stroke="#2A203B" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="31" cy="41" r="3.5" fill="#2A203B"/><circle cx="32" cy="39.8" r="1.2" fill="#FFFFFF"/>
+          <circle cx="49" cy="41" r="3.5" fill="#2A203B"/><circle cx="50" cy="39.8" r="1.2" fill="#FFFFFF"/>`;
+      } else if (eyesIdx === 5) {
+        eyesLayer = `
+          <path d="M31 45s-4.5-2.8-4.5-5.4a2.5 2.5 0 0 1 4.5-1.5 2.5 2.5 0 0 1 4.5 1.5c0 2.6-4.5 5.4-4.5 5.4z" fill="#FF477E"/>
+          <path d="M49 45s-4.5-2.8-4.5-5.4a2.5 2.5 0 0 1 4.5-1.5 2.5 2.5 0 0 1 4.5 1.5c0 2.6-4.5 5.4-4.5 5.4z" fill="#FF477E"/>`;
+      }
+
+      let mouthLayer = '';
+      if (mouthIdx === 0) {
+        mouthLayer = `<path d="M35.5 47.5 Q40 52.5 44.5 47.5" stroke="#2A203B" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
+      } else if (mouthIdx === 1) {
+        mouthLayer = `<path d="M34 47.5 Q37 51.5 40 47.5 Q43 51.5 46 47.5" stroke="#2A203B" stroke-width="2.5" stroke-linecap="round" fill="none"/>`;
+      } else if (mouthIdx === 2) {
+        mouthLayer = `<path d="M35 46.5 Q40 55 45 46.5 Z" fill="#FF549E" stroke="#2A203B" stroke-width="1.8" stroke-linejoin="round"/>`;
+      } else if (mouthIdx === 3) {
+        mouthLayer = `<path d="M36 47.5 Q40 51.5 44 47.5" stroke="#2A203B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M38 49.5 Q40 55.5 42 49.5 Z" fill="#FF66A8"/>`;
+      } else if (mouthIdx === 4) {
+        mouthLayer = `<ellipse cx="40" cy="49.5" rx="2.5" ry="3.2" fill="#FF549E"/>`;
+      }
+
+      let accLayer = '';
+      if (accIdx === 1) {
+        accLayer = `
+          <polygon points="52,25 45,20 45,30" fill="#FF549E"/>
+          <polygon points="52,25 59,20 59,30" fill="#FF549E"/>
+          <circle cx="52" cy="25" r="2.8" fill="#FFD147"/>`;
+      } else if (accIdx === 2) {
+        accLayer = `
+          <polygon points="30,24 32,14 37,20 40,12 43,20 48,14 50,24" fill="#FFB82E" stroke="#F59E0B" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="40" cy="20" r="1.6" fill="#FF549E"/>`;
+      } else if (accIdx === 3) {
+        accLayer = `
+          <circle cx="26" cy="24" r="3" fill="#FFFFFF"/><circle cx="30" cy="26" r="3" fill="#FFFFFF"/>
+          <circle cx="28" cy="30" r="3" fill="#FFFFFF"/><circle cx="24" cy="29" r="3" fill="#FFFFFF"/>
+          <circle cx="27" cy="27" r="2.5" fill="#FFB82E"/>`;
+      } else if (accIdx === 4) {
+        accLayer = `
+          <circle cx="31" cy="41" r="6.8" fill="none" stroke="#FF549E" stroke-width="2.4"/>
+          <circle cx="49" cy="41" r="6.8" fill="none" stroke="#FF549E" stroke-width="2.4"/>
+          <path d="M37.8 41h4.4" stroke="#FF549E" stroke-width="2.4"/>`;
+      } else if (accIdx === 5) {
+        accLayer = `<ellipse cx="40" cy="13" rx="12" ry="3.5" fill="none" stroke="#FFB82E" stroke-width="2.8"/>`;
+      } else if (accIdx === 6) {
+        accLayer = `
+          <polygon points="40,7 32,24 48,24" fill="#8763FF"/>
+          <circle cx="40" cy="7" r="3" fill="#FFD147"/>`;
+      } else if (accIdx === 7) {
+        accLayer = `
+          <path d="M16 42V36a24 24 0 0 1 48 0v6" fill="none" stroke="#8763FF" stroke-width="4" stroke-linecap="round"/>
+          <rect x="12" y="36" width="6" height="12" rx="3" fill="#2AC9A9"/>
+          <rect x="62" y="36" width="6" height="12" rx="3" fill="#2AC9A9"/>`;
+      }
+
+      return `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 80 80" width="${sz}" height="${sz}">
+        <circle cx="40" cy="40" r="38" fill="${bg}"/>
+        <circle cx="15" cy="16" r="3.5" fill="#FFFFFF" opacity="0.55"/>
+        <circle cx="65" cy="18" r="2.5" fill="#FFFFFF" opacity="0.55"/>
+        ${backLayer}
+        <ellipse cx="40" cy="44" rx="23" ry="21" fill="${skin}" stroke="rgba(42,32,59,0.08)" stroke-width="1.5"/>
+        <ellipse cx="26" cy="48" rx="4.2" ry="2.4" fill="#FF87BE" opacity="0.65"/>
+        <ellipse cx="54" cy="48" rx="4.2" ry="2.4" fill="#FF87BE" opacity="0.65"/>
+        ${eyesLayer}
+        ${mouthLayer}
+        ${accLayer}
+      </svg></span>`;
+    }
 
     function renderAvatar(key, sz = 26) {
+      if (typeof key === 'string' && key.startsWith('data:image/')) {
+        return `<img src="${key}" alt="Avatar" class="avatar-photo-img" style="width:${sz}px;height:${sz}px;" />`;
+      }
+      if (typeof key === 'string' && key.startsWith('custom:')) {
+        return buildCustomAvatarSvg(key, sz);
+      }
       const fn = SVGIcons[key] || SVGIcons.avatar_unicorn;
       return fn(sz);
     }
@@ -2393,13 +2736,29 @@
       renderCreateProfilePickers();
     }
 
-    function renderCreateProfilePickers() {
+        function renderCreateProfilePickers() {
       const avBox = document.getElementById('newProfAvatars');
-      avBox.innerHTML = AVATAR_KEYS.map(av => `
-        <button type="button" class="avatar-opt-btn ${state.newProfDraft.avatar === av ? 'selected' : ''}" data-av="${av}">
-          ${renderAvatar(av, 32)}
-        </button>
-      `).join('');
+      avBox.style.display = 'block';
+      avBox.innerHTML = `
+        <div class="avatar-hero-bar">
+          ${renderAvatar(state.newProfDraft.avatar, 54)}
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; flex: 1;">
+            <button type="button" class="btn btn-purple btn-sm" onclick="openAvatarStudio('draft')">
+              ${SVGIcons.sparkles(17)} <span>Make Avatar</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openAvatarPhotoPicker('draft')">
+              ${SVGIcons.camera(17)} <span>Use Photo</span>
+            </button>
+          </div>
+        </div>
+        <div class="avatar-picker-row">
+          ${AVATAR_KEYS.map(av => `
+            <button type="button" class="avatar-opt-btn ${state.newProfDraft.avatar === av ? 'selected' : ''}" data-av="${av}">
+              ${renderAvatar(av, 32)}
+            </button>
+          `).join('')}
+        </div>
+      `;
       avBox.querySelectorAll('.avatar-opt-btn').forEach(btn => {
         btn.onclick = () => {
           state.newProfDraft.avatar = btn.dataset.av;
@@ -3516,18 +3875,161 @@
     /* ==========================================================================
        13. SETTINGS, DELETE PROFILE & PARENT JSON BACKUP / RESTORE
        ========================================================================== */
+        let avatarTargetMode = 'draft';
+    let studioDraftArr = [0, 0, 1, 0, 0, 1];
+    let studioActiveTab = 'bg';
+
+    function openAvatarPhotoPicker(mode) {
+      avatarTargetMode = mode;
+      const input = document.getElementById('avatarPhotoInput');
+      input.value = '';
+      input.click();
+    }
+
+    function openAvatarStudio(mode) {
+      avatarTargetMode = mode;
+      const currentVal = mode === 'draft'
+        ? state.newProfDraft.avatar
+        : (getActiveProfile()?.avatar || '');
+      studioDraftArr = parseCustomAvatar(currentVal);
+      studioActiveTab = 'bg';
+
+      document.getElementById('avatarStudioHeading').innerHTML = `${SVGIcons.sparkles(24)} <span>Kawaii Avatar Studio</span>`;
+      document.getElementById('closeAvatarStudioBtn').innerHTML = SVGIcons.close(18);
+      document.getElementById('studioRandomBtn').innerHTML = `${SVGIcons.dice(17)} <span>Randomize</span>`;
+      document.getElementById('saveAvatarStudioBtn').innerHTML = `${SVGIcons.check(18)} <span>Save Avatar</span>`;
+
+      renderAvatarStudio();
+      document.getElementById('avatarStudioModal').classList.add('open');
+      SoundFX.playPop(540, 0.08);
+    }
+
+    function renderAvatarStudio() {
+      const code = encodeCustomAvatar(studioDraftArr);
+      document.getElementById('studioPreviewBox').innerHTML = buildCustomAvatarSvg(code, 120);
+
+      const tabs = [
+        { id: 'bg', label: 'Backdrop' },
+        { id: 'skin', label: 'Color' },
+        { id: 'ears', label: 'Ears' },
+        { id: 'eyes', label: 'Eyes' },
+        { id: 'mouth', label: 'Mouth' },
+        { id: 'acc', label: 'Extras' }
+      ];
+
+      const tabsEl = document.getElementById('studioTabs');
+      tabsEl.innerHTML = tabs.map(t => `
+        <button type="button" class="studio-tab ${studioActiveTab === t.id ? 'active' : ''}" data-tab="${t.id}">
+          ${t.label}
+        </button>
+      `).join('');
+      tabsEl.querySelectorAll('.studio-tab').forEach(btn => {
+        btn.onclick = () => {
+          studioActiveTab = btn.dataset.tab;
+          SoundFX.playPop(480, 0.05);
+          renderAvatarStudio();
+        };
+      });
+
+      const box = document.getElementById('studioOptionsBox');
+      if (studioActiveTab === 'bg') {
+        box.innerHTML = `<div class="studio-swatches">${STUDIO_CONFIG.bg.map((hex, idx) => `
+          <button type="button" class="studio-swatch ${studioDraftArr[0] === idx ? 'selected' : ''}" style="background:${hex};" data-idx="${idx}"></button>
+        `).join('')}</div>`;
+        box.querySelectorAll('.studio-swatch').forEach(b => {
+          b.onclick = () => { studioDraftArr[0] = Number(b.dataset.idx); SoundFX.playPop(520, 0.05); renderAvatarStudio(); };
+        });
+      } else if (studioActiveTab === 'skin') {
+        box.innerHTML = `<div class="studio-swatches">${STUDIO_CONFIG.skin.map((s, idx) => `
+          <button type="button" class="studio-swatch ${studioDraftArr[1] === idx ? 'selected' : ''}" style="background:${s.fill};" title="${s.name}" data-idx="${idx}"></button>
+        `).join('')}</div>`;
+        box.querySelectorAll('.studio-swatch').forEach(b => {
+          b.onclick = () => { studioDraftArr[1] = Number(b.dataset.idx); SoundFX.playPop(520, 0.05); renderAvatarStudio(); };
+        });
+      } else {
+        const slotMap = { ears: 2, eyes: 3, mouth: 4, acc: 5 };
+        const slot = slotMap[studioActiveTab];
+        const items = STUDIO_CONFIG[studioActiveTab];
+        box.innerHTML = `<div class="option-grid" style="justify-content:center;">${items.map((label, idx) => `
+          <button type="button" class="opt-pill ${studioDraftArr[slot] === idx ? 'selected' : ''}" data-idx="${idx}">
+            <span>${label}</span>
+          </button>
+        `).join('')}</div>`;
+        box.querySelectorAll('.opt-pill').forEach(b => {
+          b.onclick = () => { studioDraftArr[slot] = Number(b.dataset.idx); SoundFX.playPop(520, 0.05); renderAvatarStudio(); };
+        });
+      }
+    }
+
+    function setupAvatarStudioHandlers() {
+      const closeStudio = () => document.getElementById('avatarStudioModal').classList.remove('open');
+      document.getElementById('closeAvatarStudioBtn').onclick = closeStudio;
+      document.getElementById('cancelAvatarStudioBtn').onclick = closeStudio;
+
+      document.getElementById('studioRandomBtn').onclick = () => {
+        studioDraftArr = [
+          Math.floor(Math.random() * STUDIO_CONFIG.bg.length),
+          Math.floor(Math.random() * STUDIO_CONFIG.skin.length),
+          Math.floor(Math.random() * STUDIO_CONFIG.ears.length),
+          Math.floor(Math.random() * STUDIO_CONFIG.eyes.length),
+          Math.floor(Math.random() * STUDIO_CONFIG.mouth.length),
+          Math.floor(Math.random() * STUDIO_CONFIG.acc.length)
+        ];
+        SoundFX.playPop(620, 0.08);
+        renderAvatarStudio();
+      };
+
+      document.getElementById('saveAvatarStudioBtn').onclick = async () => {
+        const customCode = encodeCustomAvatar(studioDraftArr);
+        closeStudio();
+        SoundFX.playWin();
+        if (avatarTargetMode === 'draft') {
+          state.newProfDraft.avatar = customCode;
+          renderCreateProfilePickers();
+        } else {
+          const p = getActiveProfile();
+          if (p) await updateProfileField(p.id, 'avatar', customCode);
+        }
+      };
+
+      document.getElementById('avatarPhotoInput').onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        showToast('Setting avatar photo...');
+        const compressed = await compressImageFile(file, 280, 0.85);
+        SoundFX.playWin();
+        if (avatarTargetMode === 'draft') {
+          state.newProfDraft.avatar = compressed;
+          renderCreateProfilePickers();
+        } else {
+          const p = getActiveProfile();
+          if (p) await updateProfileField(p.id, 'avatar', compressed);
+        }
+      };
+    }
+
     function openSettingsModal() {
       const container = document.getElementById('profileEditors');
       const p = getActiveProfile();
       if (!p) return;
 
-      const curAv = AVATAR_KEYS.includes(p.avatar) ? p.avatar : AVATAR_KEYS[0];
       container.innerHTML = `
         <div style="background: var(--surface-soft); border: 2px solid var(--border); border-radius: 18px; padding: 15px; margin-bottom: 12px;">
           <div class="form-label">Active Vault Profile</div>
+          <div class="avatar-hero-bar">
+            ${renderAvatar(p.avatar, 52)}
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; flex: 1;">
+              <button type="button" class="btn btn-purple btn-sm" onclick="openAvatarStudio('active')">
+                ${SVGIcons.sparkles(17)} <span>Make Avatar</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openAvatarPhotoPicker('active')">
+                ${SVGIcons.camera(17)} <span>Use Photo</span>
+              </button>
+            </div>
+          </div>
           <div class="avatar-picker-row">
             ${AVATAR_KEYS.map(av => `
-              <button type="button" class="avatar-opt-btn ${curAv === av ? 'selected' : ''}" onclick="updateProfileField('${p.id}', 'avatar', '${av}')">
+              <button type="button" class="avatar-opt-btn ${p.avatar === av ? 'selected' : ''}" onclick="updateProfileField('${p.id}', 'avatar', '${av}')">
                 ${renderAvatar(av, 28)}
               </button>
             `).join('')}
@@ -3787,9 +4289,10 @@
         if (e.target.id === 'resetPinModal') document.getElementById('resetPinModal').classList.remove('open');
       };
 
-      setupAddForm();
+            setupAddForm();
       setupArcade();
       setupBackupHandlers();
+      setupAvatarStudioHandlers();
       openAuthGate();
     }
 
