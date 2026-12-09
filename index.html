@@ -8,7 +8,8 @@
   <meta name="apple-mobile-web-app-title" content="SquishVault" />
   <meta name="theme-color" content="#FF549E" />
   <title>SquishVault — Collect, Trade & Squish!</title>
-  <link id="apple-icon-link" rel="apple-touch-icon" href="./squishvalutlogo.png" />
+    <link rel="icon" type="image/png" href="./appicon.png" />
+  <link rel="apple-touch-icon" href="./appicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -2029,38 +2030,6 @@
       </svg>`;
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
-
-    // Wrap squishvalutlogo.png onto a 180x180 pastel-framed square for iPad Home Screen
-    (function buildAppleTouchIcon() {
-      const logoImg = new Image();
-      logoImg.onload = () => {
-        try {
-          const canvas = document.createElement('canvas');
-          canvas.width = 180;
-          canvas.height = 180;
-          const ctx = canvas.getContext('2d');
-          const grad = ctx.createLinearGradient(0, 0, 180, 180);
-          grad.addColorStop(0, '#FFF5FB');
-          grad.addColorStop(0.5, '#FFE4F3');
-          grad.addColorStop(1, '#E8DEFF');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, 180, 180);
-
-          const pad = 12;
-          const maxW = 180 - pad * 2;
-          const maxH = 180 - pad * 2;
-          const scale = Math.min(maxW / logoImg.width, maxH / logoImg.height);
-          const w = logoImg.width * scale;
-          const h = logoImg.height * scale;
-          ctx.drawImage(logoImg, (180 - w) / 2, (180 - h) / 2, w, h);
-
-          document.getElementById('apple-icon-link').href = canvas.toDataURL('image/png');
-        } catch (err) {
-          // Keeps ./squishvalutlogo.png fallback when opened directly via file://
-        }
-      };
-      logoImg.src = './squishvalutlogo.png';
-    })();
 
     /* ==========================================================================
        4. INDEXEDDB OFFLINE DATABASE ENGINE
