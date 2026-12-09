@@ -2136,12 +2136,39 @@
       'unscented': { label: 'Unscented', icon: 'unscented' }
     };
 
-    const SOURCE_META = {
+        const SOURCE_META = {
       'store': { label: 'Store', icon: 'store' },
       'gift': { label: 'Gift', icon: 'gift' },
       'trade': { label: 'Trade', icon: 'trade' },
       'mystery': { label: 'Mystery Bag', icon: 'mystery' }
     };
+
+    function getRiseInfo(val) {
+      if (!val) return RISE_META.slow;
+      if (RISE_META[val]) return RISE_META[val];
+      return { label: val, short: val, icon: 'slow', ms: 1800 };
+    }
+
+    function loadCustomOptions() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('sv_custom_options') || '{}');
+        return {
+          riseSpeed: Array.isArray(raw.riseSpeed) ? raw.riseSpeed : [],
+          scent: Array.isArray(raw.scent) ? raw.scent : [],
+          source: Array.isArray(raw.source) ? raw.source : []
+        };
+      } catch (e) {
+        return { riseSpeed: [], scent: [], source: [] };
+      }
+    }
+
+    function saveCustomOption(key, label) {
+      const all = loadCustomOptions();
+      if (!all[key].some(x => x.toLowerCase() === label.toLowerCase())) {
+        all[key].push(label);
+        localStorage.setItem('sv_custom_options', JSON.stringify(all));
+      }
+    }
 
     const THEME_LIST = [
       { id: 'pink', label: 'Bubblegum Pink' },
@@ -2791,8 +2818,8 @@
         return;
       }
 
-      grid.innerHTML = list.map(s => {
-        const rise = RISE_META[s.riseSpeed] || RISE_META.slow;
+            grid.innerHTML = list.map(s => {
+        const rise = getRiseInfo(s.riseSpeed);
         const scent = getScentInfo(s.scent);
         const source = getSourceInfo(s.source);
         return `
@@ -2828,8 +2855,8 @@
       if (!s) return;
       SoundFX.playPop(500, 0.07);
 
-      const others = getOtherProfiles();
-      const rise = RISE_META[s.riseSpeed] || RISE_META.slow;
+            const others = getOtherProfiles();
+      const rise = getRiseInfo(s.riseSpeed);
       const scent = getScentInfo(s.scent);
       const source = getSourceInfo(s.source);
       const modal = document.getElementById('detailModal');
@@ -2977,23 +3004,93 @@
         <button type="button" class="star-btn active" data-val="${v}">${SVGIcons.star(28, true)}</button>
       `).join('');
 
-      document.getElementById('risePicker').innerHTML = Object.entries(RISE_META).map(([val, info]) => `
-        <button type="button" class="opt-pill ${val === 'slow' ? 'selected' : ''}" data-val="${val}">
-          ${SVGIcons[info.icon](18)} <span>${info.label}</span>
-        </button>
-      `).join('');
+            function setupCustomOptionPicker(containerId, key, presetMap, fallbackIcon, placeholder) {
+        const box = document.getElementById(containerId);
+        const customRow = document.createElement('div');
+        customRow.style.cssText = 'display:none; gap:8px; margin-top:10px;';
+        customRow.innerHTML = `
+          <input type="text" class="input-clean" placeholder="${placeholder}" maxlength="26" />
+          <button type="button" class="btn btn-primary btn-sm" style="flex:initial; padding:0 18px;">Add</button>
+        `;
+        box.insertAdjacentElement('afterend', customRow);
 
-      document.getElementById('scentPicker').innerHTML = Object.entries(SCENT_META).map(([val, info], i) => `
-        <button type="button" class="opt-pill ${i === 0 ? 'selected' : ''}" data-val="${val}">
-          ${SVGIcons[info.icon](18)} <span>${info.label}</span>
-        </button>
-      `).join('');
+        const customInput = customRow.querySelector('input');
+        const customAddBtn = customRow.querySelector('button');
 
-      document.getElementById('sourcePicker').innerHTML = Object.entries(SOURCE_META).map(([val, info], i) => `
-        <button type="button" class="opt-pill ${i === 0 ? 'selected' : ''}" data-val="${val}">
-          ${SVGIcons[info.icon](18)} <span>${info.label}</span>
-        </button>
-      `).join('');
+        function renderPills() {
+          const savedCustom = loadCustomOptions()[key] || [];
+          const presetHtml = Object.entries(presetMap).map(([val, info]) => `
+            <button type="button" class="opt-pill ${state.newForm[key] === val ? 'selected' : ''}" data-val="${escapeHtml(val)}">
+              ${SVGIcons[info.icon](18)} <span>${escapeHtml(info.label)}</span>
+            </button>
+          `).join('');
+
+          const customHtml = savedCustom.map(val => `
+            <button type="button" class="opt-pill ${state.newForm[key] === val ? 'selected' : ''}" data-val="${escapeHtml(val)}">
+              ${SVGIcons[fallbackIcon](18)} <span>${escapeHtml(val)}</span>
+            </button>
+          `).join('');
+
+          const addPillHtml = `
+            <button type="button" class="opt-pill" data-custom-trigger="1" style="border-style:dashed; border-color:var(--purple); color:var(--purple-dark);">
+              ${SVGIcons.plus(18)} <span>Custom</span>
+            </button>
+          `;
+
+          box.innerHTML = presetHtml + customHtml + addPillHtml;
+
+          box.querySelectorAll('.opt-pill').forEach(btn => {
+            btn.onclick = () => {
+              if (btn.dataset.customTrigger) {
+                const isOpen = customRow.style.display === 'flex';
+                customRow.style.display = isOpen ? 'none' : 'flex';
+                if (!isOpen) {
+                  customInput.value = '';
+                  customInput.focus();
+                }
+                SoundFX.playPop(520, 0.06);
+                return;
+              }
+              state.newForm[key] = btn.dataset.val;
+              customRow.style.display = 'none';
+              renderPills();
+              SoundFX.playPop(480, 0.06);
+            };
+          });
+        }
+
+        function commitCustomValue() {
+          const val = customInput.value.trim();
+          if (!val) return;
+          const presetMatch = Object.entries(presetMap).find(
+            ([k, info]) => k.toLowerCase() === val.toLowerCase() || info.label.toLowerCase() === val.toLowerCase()
+          );
+          if (presetMatch) {
+            state.newForm[key] = presetMatch[0];
+          } else {
+            saveCustomOption(key, val);
+            state.newForm[key] = val;
+          }
+          customInput.value = '';
+          customRow.style.display = 'none';
+          renderPills();
+          SoundFX.playPop(620, 0.08);
+        }
+
+        customAddBtn.onclick = commitCustomValue;
+        customInput.onkeydown = (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commitCustomValue();
+          }
+        };
+
+        renderPills();
+      }
+
+      setupCustomOptionPicker('risePicker', 'riseSpeed', RISE_META, 'slow', 'Type custom rise speed...');
+      setupCustomOptionPicker('scentPicker', 'scent', SCENT_META, 'unscented', 'Type custom scent...');
+      setupCustomOptionPicker('sourcePicker', 'source', SOURCE_META, 'store', 'Type where you got it...');
 
       const dropzone = document.getElementById('photoDropzone');
       const fileInput = document.getElementById('photoInput');
@@ -3111,8 +3208,8 @@
       }
       select.value = state.labSquishId;
 
-      const current = owned.find(s => s.id === state.labSquishId);
-      const rise = RISE_META[current.riseSpeed] || RISE_META.slow;
+            const current = owned.find(s => s.id === state.labSquishId);
+      const rise = getRiseInfo(current.riseSpeed);
       const scent = getScentInfo(current.scent);
 
       document.getElementById('labSquishImg').src = current.imageData;
