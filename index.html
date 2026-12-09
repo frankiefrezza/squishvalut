@@ -1514,6 +1514,27 @@
     </div>
   </div>
 
+  <!-- DELETE PROFILE PASSCODE CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="deleteProfileModal">
+    <div class="modal-box" style="max-width: 420px; text-align: center;">
+      <button class="modal-close" id="closeDeleteProfileBtn"></button>
+      <div id="deleteProfileAvatar" style="margin-bottom: 6px;"></div>
+      <h2 style="font-size: 23px; margin-bottom: 4px; color: #D63B5C;">Delete Profile?</h2>
+      <p id="deleteProfileDesc" style="color: var(--text-muted); font-weight: 700; font-size: 14px; margin-top: 0;">
+        This will permanently remove this profile and all squishies inside its vault.
+      </p>
+      <div class="form-group" style="text-align: left; margin-top: 14px;">
+        <label class="form-label">Enter 4-Digit Passcode to Confirm</label>
+        <input type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" id="deleteProfilePinInput" class="mini-pin-input" placeholder="0000" />
+        <div id="deleteProfileError" style="color: #D9327B; font-size: 13px; font-weight: 800; margin-top: 6px; min-height: 18px; text-align: center;"></div>
+      </div>
+      <div style="display: flex; gap: 10px; margin-top: 12px;">
+        <button type="button" class="btn btn-soft" id="cancelDeleteProfileBtn" style="flex: 1;">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmDeleteProfileBtn" style="flex: 1.3; background: linear-gradient(135deg, #FF477E, #D9327B); box-shadow: 0 5px 14px rgba(217, 50, 123, 0.28);"></button>
+      </div>
+    </div>
+  </div>
+
   <!-- PARENT PIN RESET MODAL -->
   <div class="modal-backdrop" id="resetPinModal">
     <div class="modal-box" style="max-width: 420px; text-align: center;">
@@ -1768,8 +1789,8 @@
         <path d="M12 15V4m0 0L8 8m4-4l4 4M5 19h14" stroke="#8763FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       </svg></span>`,
 
-      trash: (sz = 18) => `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 24 24" width="${sz}" height="${sz}">
-        <path d="M5 7h14l-1 13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 7zm4-3h6l1 3H8l1-3z" fill="#FF549E"/>
+      trash: (sz = 18, color = '#FF549E') => `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 24 24" width="${sz}" height="${sz}">
+        <path d="M5 7h14l-1 13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 7zm4-3h6l1 3H8l1-3z" fill="${color}"/>
       </svg></span>`,
 
       check: (sz = 18) => `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 24 24" width="${sz}" height="${sz}">
@@ -2154,6 +2175,7 @@
       squishies: [],
       activeProfileId: null,
       pendingPinProfileId: null,
+      pendingDeleteProfileId: null,
       pinBuffer: '',
       newProfDraft: {
         avatar: 'avatar_unicorn',
@@ -2362,8 +2384,8 @@
       document.body.setAttribute('data-theme', state.newProfDraft.theme);
 
       document.getElementById('authSubtitle').textContent = state.profiles.length === 0
-        ? 'Create the First Sister Profile!'
-        : 'Create a New Sister Profile';
+        ? 'Create Your First Profile!'
+        : 'Create a New Profile';
       document.getElementById('authSelectView').style.display = 'none';
       document.getElementById('authPinView').style.display = 'none';
       document.getElementById('authCreateView').style.display = 'block';
@@ -2603,6 +2625,8 @@
 
       document.getElementById('settingsBtn').innerHTML = SVGIcons.settings(22);
       document.getElementById('closeSettingsBtn').innerHTML = SVGIcons.close(18);
+      document.getElementById('closeDeleteProfileBtn').innerHTML = SVGIcons.close(18);
+      document.getElementById('confirmDeleteProfileBtn').innerHTML = `${SVGIcons.trash(18, '#FFFFFF')} <span>Delete Profile</span>`;
       document.getElementById('addViewHeading').innerHTML = `${SVGIcons.sparkles(26)} <span>Add a New Squishy</span>`;
       document.getElementById('dropzoneCamIcon').innerHTML = SVGIcons.camera(50);
       document.getElementById('randomNameBtn').innerHTML = `${SVGIcons.dice(19)} <span>Random</span>`;
@@ -2612,7 +2636,7 @@
       document.getElementById('wheelPointerBox').innerHTML = SVGIcons.pointer(36);
       document.getElementById('spinWheelBtn').innerHTML = `${SVGIcons.sparkles(20)} <span>Spin the Wheel!</span>`;
       document.getElementById('settingsHeading').innerHTML = `${SVGIcons.settings(26)} <span>Profile & Vault Settings</span>`;
-      document.getElementById('addProfileFromSettingsBtn').innerHTML = `${SVGIcons.plus(20)} <span>Add Another Sister Profile</span>`;
+      document.getElementById('addProfileFromSettingsBtn').innerHTML = `${SVGIcons.plus(20)} <span>Add Another Profile</span>`;
       document.getElementById('backupHeading').innerHTML = `${SVGIcons.vault(22)} <span>Parent Backup (iPad Files)</span>`;
       document.getElementById('exportBackupBtn').innerHTML = `${SVGIcons.download(18)} <span>Export Backup (.json)</span>`;
       document.getElementById('importBackupBtn').innerHTML = `${SVGIcons.upload(18)} <span>Restore Backup</span>`;
@@ -2812,7 +2836,7 @@
       const box = document.getElementById('detailModalContent');
 
       const partnerOptions = [
-        ...others.map(o => `<option value="prof:${o.id}">With ${escapeHtml(o.name)} (Auto-Transfer to Her Vault!)</option>`),
+        ...others.map(o => `<option value="prof:${o.id}">With ${escapeHtml(o.name)} (Auto-Transfer to Their Vault!)</option>`),
         `<option value="friend">With a Friend</option>`
       ].join('');
 
@@ -2902,7 +2926,7 @@
             id: 'trade_' + Date.now(),
             status: 'traded',
             tradedTo: targetProf.name,
-            tradedForName: returnItem || 'Sister Swap'
+            tradedForName: returnItem || 'Vault Swap'
           };
           await dbPut('squishies', memoryCopy);
 
@@ -3412,7 +3436,7 @@
           const winner = items[winIdx];
           const challenges = [
             'Give it 10 big squishes in the Squish Lab!',
-            'Show it to your sister and rate its scent!',
+            'Show off your squishy and rate its scent!',
             'Snap a brand-new photo of it today!',
             'Squish of the Day — put it on display!'
           ];
@@ -3424,7 +3448,7 @@
     }
 
     /* ==========================================================================
-       13. SETTINGS & PARENT JSON BACKUP / RESTORE
+       13. SETTINGS, DELETE PROFILE & PARENT JSON BACKUP / RESTORE
        ========================================================================== */
     function openSettingsModal() {
       const container = document.getElementById('profileEditors');
@@ -3448,14 +3472,80 @@
               ${THEME_LIST.map(th => `<option value="${th.id}" ${p.theme === th.id ? 'selected' : ''}>${th.label}</option>`).join('')}
             </select>
           </div>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="font-size: 13px; font-weight: 800; color: var(--text-muted); white-space: nowrap;">4-Digit PIN:</span>
-            <input type="tel" inputmode="numeric" maxlength="4" class="input-clean" style="max-width: 120px; text-align: center; letter-spacing: 4px;" value="${escapeHtml(p.pin)}" onchange="updateProfilePin('${p.id}', this.value)" />
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 13px; font-weight: 800; color: var(--text-muted); white-space: nowrap;">4-Digit PIN:</span>
+              <input type="tel" inputmode="numeric" maxlength="4" class="input-clean" style="max-width: 110px; text-align: center; letter-spacing: 4px;" value="${escapeHtml(p.pin)}" onchange="updateProfilePin('${p.id}', this.value)" />
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" style="flex: initial; color: #D63B5C; border-color: #FFC2DE; background: #FFF5F9;" onclick="openDeleteProfileModal('${p.id}')">
+              ${SVGIcons.trash(16)} <span>Delete Profile</span>
+            </button>
           </div>
         </div>
       `;
 
       document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function openDeleteProfileModal(id) {
+      const p = state.profiles.find(x => x.id === id);
+      if (!p) return;
+      SoundFX.playPop(460, 0.08);
+      state.pendingDeleteProfileId = id;
+
+      const count = state.squishies.filter(s => s.ownerId === p.id).length;
+      document.getElementById('settingsModal').classList.remove('open');
+      document.getElementById('deleteProfileAvatar').innerHTML = renderAvatar(p.avatar, 64);
+      document.getElementById('deleteProfileDesc').innerHTML =
+        `Are you sure you want to delete <strong>${escapeHtml(p.name)}</strong>? This will permanently erase this profile and its <strong>${count}</strong> stored squishy item${count === 1 ? '' : 's'}.`;
+      document.getElementById('deleteProfilePinInput').value = '';
+      document.getElementById('deleteProfileError').textContent = '';
+      document.getElementById('deleteProfileModal').classList.add('open');
+
+      setTimeout(() => {
+        document.getElementById('deleteProfilePinInput').focus();
+      }, 80);
+    }
+
+    function closeDeleteProfileModal() {
+      state.pendingDeleteProfileId = null;
+      document.getElementById('deleteProfileModal').classList.remove('open');
+    }
+
+    async function confirmDeleteProfileSubmit() {
+      const id = state.pendingDeleteProfileId;
+      const p = state.profiles.find(x => x.id === id);
+      if (!p) return;
+
+      const pinInput = document.getElementById('deleteProfilePinInput');
+      const errBox = document.getElementById('deleteProfileError');
+      const entered = pinInput.value.replace(/\D/g, '');
+
+      if (entered.length !== 4 || entered !== String(p.pin)) {
+        SoundFX.playBoop();
+        errBox.textContent = 'Incorrect 4-digit passcode — profile was not deleted.';
+        pinInput.classList.remove('shake');
+        void pinInput.offsetWidth;
+        pinInput.classList.add('shake');
+        pinInput.value = '';
+        pinInput.focus();
+        return;
+      }
+
+      const ownedItems = state.squishies.filter(s => s.ownerId === p.id);
+      for (const s of ownedItems) {
+        await dbDelete('squishies', s.id);
+      }
+      state.squishies = state.squishies.filter(s => s.ownerId !== p.id);
+
+      await dbDelete('profiles', p.id);
+      state.profiles = state.profiles.filter(x => x.id !== p.id);
+
+      const deletedName = p.name;
+      closeDeleteProfileModal();
+      SoundFX.playPop(380, 0.12);
+      showToast(`Deleted ${deletedName}'s profile`);
+      openAuthGate();
     }
 
     async function updateProfileField(id, key, val) {
@@ -3487,6 +3577,14 @@
       document.getElementById('closeSettingsBtn').onclick = () => {
         document.getElementById('settingsModal').classList.remove('open');
       };
+
+      document.getElementById('closeDeleteProfileBtn').onclick = closeDeleteProfileModal;
+      document.getElementById('cancelDeleteProfileBtn').onclick = closeDeleteProfileModal;
+      document.getElementById('deleteProfilePinInput').oninput = (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+        document.getElementById('deleteProfileError').textContent = '';
+      };
+      document.getElementById('confirmDeleteProfileBtn').onclick = confirmDeleteProfileSubmit;
 
       document.getElementById('addProfileFromSettingsBtn').onclick = () => {
         document.getElementById('settingsModal').classList.remove('open');
@@ -3615,6 +3713,9 @@
       };
       document.getElementById('settingsModal').onclick = (e) => {
         if (e.target.id === 'settingsModal') document.getElementById('settingsModal').classList.remove('open');
+      };
+      document.getElementById('deleteProfileModal').onclick = (e) => {
+        if (e.target.id === 'deleteProfileModal') closeDeleteProfileModal();
       };
       document.getElementById('resetPinModal').onclick = (e) => {
         if (e.target.id === 'resetPinModal') document.getElementById('resetPinModal').classList.remove('open');
