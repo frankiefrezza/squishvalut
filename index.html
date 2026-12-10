@@ -959,12 +959,54 @@
       box-shadow: var(--shadow-md);
     }
 
+        .custom-entry-row {
+      display: none;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .custom-entry-row.open {
+      display: flex;
+    }
+
+    .mem-mode-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .mem-mode-btn {
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .mem-mode-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
     .memory-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      max-width: 560px;
+      gap: 10px;
+      max-width: 580px;
       margin: 16px auto;
+    }
+
+    .memory-grid.cols-6 {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      max-width: 620px;
     }
 
     .mem-card {
@@ -1301,7 +1343,7 @@
     <div class="auth-inner">
       <div class="auth-brand-banner">
         <div class="auth-logo-wrap">
-          <img src="./squishvalutlogo.png" alt="SquishVault Logo" class="auth-logo-img" />
+                   <img src="./squishvaultlogo.png" alt="SquishVault Logo" class="auth-logo-img" />
         </div>
         <div id="authSubtitle" class="auth-subtitle-pill">
           Who's Squishing Today?
@@ -1378,7 +1420,7 @@
     <div class="rainbow-bar"></div>
     <div class="header-inner">
       <div class="brand" onclick="switchView('vault')">
-        <img src="./squishvalutlogo.png" alt="SquishVault" class="header-logo-img" />
+                <img src="./squishvaultlogo.png" alt="SquishVault" class="header-logo-img" />
         <div class="brand-sub">Collect • Trade • Squish</div>
       </div>
 
@@ -1507,13 +1549,18 @@
     <section id="view-games" class="view-section">
       <div class="game-tabs" id="gameTabs"></div>
 
-      <!-- Game 1: Memory Match -->
-      <div id="game-memory" class="form-card" style="max-width: 640px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <!-- Game 1: Memory Match -->
+      <div id="game-memory" class="form-card" style="max-width: 660px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
           <div>
             <h3 style="font-size: 22px;">Squish Memory Match</h3>
             <div style="font-size: 13.5px; font-weight: 800; color: var(--text-muted);">
-              Moves: <span id="memMoves">0</span> • Best: <span id="memBest">--</span>
+              Pairs: <span id="memPairs">0/6</span> • Moves: <span id="memMoves">0</span> • Best: <span id="memBest">--</span>
+            </div>
+            <div class="mem-mode-bar" id="memModeBar">
+              <button type="button" class="mem-mode-btn active" data-mem-mode="easy">Easy (4×3)</button>
+              <button type="button" class="mem-mode-btn" data-mem-mode="medium">Medium (4×4)</button>
+              <button type="button" class="mem-mode-btn" data-mem-mode="hard">Hard (6×4)</button>
             </div>
           </div>
           <button class="btn btn-primary btn-sm" style="flex: initial;" id="newMemoryBtn"></button>
@@ -3135,7 +3182,7 @@
       if (list.length === 0) {
         grid.innerHTML = `
           <div class="empty-state" style="grid-column: 1 / -1;">
-            <img src="./squishvalutlogo.png" alt="SquishVault" style="width: 150px; height: auto; margin: 0 auto 10px; display: block; filter: drop-shadow(0 6px 14px rgba(90,56,212,0.16));" />
+                       <img src="./squishvaultlogo.png" alt="SquishVault" style="width: 150px; height: auto; margin: 0 auto 10px; display: block; filter: drop-shadow(0 6px 14px rgba(90,56,212,0.16));" />
             <h3 style="font-size: 23px; margin-bottom: 6px;">Nothing on this shelf yet!</h3>
             <p style="color: var(--text-muted); font-weight: 700; margin-bottom: 16px;">
               Tap "Add Squish" below to snap a photo of a squishy and add it to ${escapeHtml(getActiveProfile().name)}'s vault.
@@ -3220,7 +3267,7 @@
         ` : ''}
 
         <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 18px;">
-          <button class="btn btn-primary" onclick="closeDetailModal(); launchInLab('${s.id}');">${SVGIcons.lab(20)} <span>Play With in Squish Lab</span></button>
+                    <button class="btn btn-primary" onclick='closeDetailModal(); launchInLab(${escapeHtml(JSON.stringify(s.id))});'>${SVGIcons.lab(20)} <span>Play With in Squish Lab</span></button>
 
           ${s.status === 'wishlist' ? `
             <button class="btn btn-secondary" onclick="markWishlistOwned('${s.id}')">${SVGIcons.check(20)} <span>I Got It! Move to My Squad</span></button>
@@ -3332,15 +3379,18 @@
         <button type="button" class="star-btn active" data-val="${v}">${SVGIcons.star(28, true)}</button>
       `).join('');
 
-            function setupCustomOptionPicker(containerId, key, presetMap, fallbackIcon, placeholder) {
+                  function setupCustomOptionPicker(containerId, key, presetMap, fallbackIcon, placeholder) {
         const box = document.getElementById(containerId);
-        const customRow = document.createElement('div');
-        customRow.style.cssText = 'display:none; gap:8px; margin-top:10px;';
-        customRow.innerHTML = `
-          <input type="text" class="input-clean" placeholder="${placeholder}" maxlength="26" />
-          <button type="button" class="btn btn-primary btn-sm" style="flex:initial; padding:0 18px;">Add</button>
-        `;
-        box.insertAdjacentElement('afterend', customRow);
+        let customRow = box.nextElementSibling;
+        if (!customRow || !customRow.classList.contains('custom-entry-row')) {
+          customRow = document.createElement('div');
+          customRow.className = 'custom-entry-row';
+          customRow.innerHTML = `
+            <input type="text" class="input-clean" placeholder="${escapeHtml(placeholder)}" maxlength="26" />
+            <button type="button" class="btn btn-primary btn-sm" style="flex:initial; padding:0 18px; height:42px;">Add</button>
+          `;
+          box.insertAdjacentElement('afterend', customRow);
+        }
 
         const customInput = customRow.querySelector('input');
         const customAddBtn = customRow.querySelector('button');
@@ -3368,19 +3418,20 @@
           box.innerHTML = presetHtml + customHtml + addPillHtml;
 
           box.querySelectorAll('.opt-pill').forEach(btn => {
-            btn.onclick = () => {
+            btn.onclick = (ev) => {
+              ev.preventDefault();
               if (btn.dataset.customTrigger) {
-                const isOpen = customRow.style.display === 'flex';
-                customRow.style.display = isOpen ? 'none' : 'flex';
+                const isOpen = customRow.classList.contains('open');
+                customRow.classList.toggle('open', !isOpen);
                 if (!isOpen) {
                   customInput.value = '';
-                  customInput.focus();
+                  setTimeout(() => customInput.focus(), 30);
                 }
                 SoundFX.playPop(520, 0.06);
                 return;
               }
               state.newForm[key] = btn.dataset.val;
-              customRow.style.display = 'none';
+              customRow.classList.remove('open');
               renderPills();
               SoundFX.playPop(480, 0.06);
             };
@@ -3389,7 +3440,10 @@
 
         function commitCustomValue() {
           const val = customInput.value.trim();
-          if (!val) return;
+          if (!val) {
+            customInput.focus();
+            return;
+          }
           const presetMatch = Object.entries(presetMap).find(
             ([k, info]) => k.toLowerCase() === val.toLowerCase() || info.label.toLowerCase() === val.toLowerCase()
           );
@@ -3400,12 +3454,16 @@
             state.newForm[key] = val;
           }
           customInput.value = '';
-          customRow.style.display = 'none';
+          customRow.classList.remove('open');
           renderPills();
           SoundFX.playPop(620, 0.08);
+          showToast(`Added "${val}"!`);
         }
 
-        customAddBtn.onclick = commitCustomValue;
+        customAddBtn.onclick = (ev) => {
+          ev.preventDefault();
+          commitCustomValue();
+        };
         customInput.onkeydown = (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
@@ -3416,9 +3474,11 @@
         renderPills();
       }
 
-      setupCustomOptionPicker('risePicker', 'riseSpeed', RISE_META, 'slow', 'Type custom rise speed...');
-      setupCustomOptionPicker('scentPicker', 'scent', SCENT_META, 'unscented', 'Type custom scent...');
-      setupCustomOptionPicker('sourcePicker', 'source', SOURCE_META, 'store', 'Type where you got it...');
+      setupCustomOptionPicker('risePicker', 'riseSpeed', RISE_META, 'slow', 'Type custom rise speed (e.g., Cloud Rise)...');
+      setupCustomOptionPicker('scentPicker', 'scent', SCENT_META, 'unscented', 'Type custom scent (e.g., Blueberry)...');
+      setupCustomOptionPicker('sourcePicker', 'source', SOURCE_META, 'store', 'Type where you got it (e.g., Target)...');
+
+      bindPillGroup('shelfPicker', 'status');
 
       const dropzone = document.getElementById('photoDropzone');
       const fileInput = document.getElementById('photoInput');
@@ -3456,11 +3516,6 @@
           };
         });
       }
-
-      bindPillGroup('shelfPicker', 'status');
-      bindPillGroup('risePicker', 'riseSpeed');
-      bindPillGroup('scentPicker', 'scent');
-      bindPillGroup('sourcePicker', 'source');
 
       const starBtns = document.querySelectorAll('#ratingPicker .star-btn');
       starBtns.forEach(btn => {
@@ -3503,9 +3558,14 @@
         state.newForm.imageData = '';
         preview.style.display = 'none';
         prompt.style.display = 'block';
-        fileInput.value = '';
+                fileInput.value = '';
         document.getElementById('squishNameInput').value = '';
         document.getElementById('squishNoteInput').value = '';
+        state.newForm.rating = 5;
+        starBtns.forEach(b => {
+          b.classList.add('active');
+          b.innerHTML = SVGIcons.star(28, true);
+        });
 
         SoundFX.playWin();
         showToast(`${name} saved to ${getActiveProfile().name}'s Vault!`);
@@ -3573,9 +3633,9 @@
         pctTxt.textContent = pct + '%';
       }
 
-      function tick() {
+            function tick() {
         const current = state.squishies.find(s => s.id === state.labSquishId);
-        const riseMs = RISE_META[current?.riseSpeed]?.ms || 1800;
+        const riseMs = getRiseInfo(current?.riseSpeed).ms || 1800;
 
         if (holding) {
           squishAmt = Math.min(1, squishAmt + 0.045);
@@ -3639,39 +3699,74 @@
         };
       });
 
-      document.getElementById('newMemoryBtn').onclick = () => {
+            document.getElementById('newMemoryBtn').onclick = () => {
         SoundFX.playPop(560, 0.07);
         initMemoryGame();
       };
 
+      document.querySelectorAll('#memModeBar .mem-mode-btn').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('#memModeBar .mem-mode-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          memDifficulty = btn.dataset.memMode;
+          SoundFX.playPop(540, 0.07);
+          initMemoryGame();
+        };
+      });
+
       document.getElementById('spinWheelBtn').onclick = spinWheel;
     }
 
-    function getGamePool(minCount = 6) {
+    function getGamePool(minCount = 12) {
       const mine = getMySquishies().filter(s => s.status !== 'traded');
+      const seenNames = new Set(mine.map(s => (s.name || '').toLowerCase()));
       const pool = [...mine];
+
       const backups = [
         { id: 'b1', name: 'Mochi Bunny', imageData: makeStarterArt('#FFD1E3', '#FF9EC4', 'bun') },
         { id: 'b2', name: 'Peachy Cat', imageData: makeStarterArt('#FFE6B8', '#FFCA7A', 'cat') },
         { id: 'b3', name: 'Berry Panda', imageData: makeStarterArt('#E5D9FF', '#BFA8FF', 'panda') },
         { id: 'b4', name: 'Mint Donut', imageData: makeStarterArt('#CFF7EC', '#8AE6CE', 'donut') },
         { id: 'b5', name: 'Sunset Bun', imageData: makeStarterArt('#FFE0D1', '#FFB18C', 'bun') },
-        { id: 'b6', name: 'Lemon Cat', imageData: makeStarterArt('#FFF4C2', '#FFE07D', 'cat') }
+        { id: 'b6', name: 'Lemon Cat', imageData: makeStarterArt('#FFF4C2', '#FFE07D', 'cat') },
+        { id: 'b7', name: 'Lavender Panda', imageData: makeStarterArt('#F3E5FF', '#D1A8FF', 'panda') },
+        { id: 'b8', name: 'Strawberry Donut', imageData: makeStarterArt('#FFE0EC', '#FF9EC4', 'donut') },
+        { id: 'b9', name: 'Sky Cloud Bun', imageData: makeStarterArt('#DCF2FF', '#99D6FF', 'bun') },
+        { id: 'b10', name: 'Coral Kitty', imageData: makeStarterArt('#FFE2DE', '#FFA699', 'cat') },
+        { id: 'b11', name: 'Pistachio Panda', imageData: makeStarterArt('#E3F9E5', '#A3E6A8', 'panda') },
+        { id: 'b12', name: 'Caramel Donut', imageData: makeStarterArt('#FFF0D6', '#F5C27A', 'donut') }
       ];
+
+      for (const b of backups) {
+        if (pool.length >= minCount) break;
+        if (!seenNames.has(b.name.toLowerCase())) {
+          pool.push(b);
+          seenNames.add(b.name.toLowerCase());
+        }
+      }
       let idx = 0;
       while (pool.length < minCount && idx < backups.length) {
-        pool.push(backups[idx++]);
+        pool.push({ ...backups[idx], id: backups[idx].id + '_extra_' + idx });
+        idx++;
       }
       return pool;
     }
 
+    let memDifficulty = 'easy';
     let memFlipped = [];
     let memMoves = 0;
     let memMatches = 0;
     let memLock = false;
 
+    const MEM_MODES = {
+      easy: { pairs: 6, cols: 4 },
+      medium: { pairs: 8, cols: 4 },
+      hard: { pairs: 12, cols: 6 }
+    };
+
     function initMemoryGame() {
-      const pool = getGamePool(6).sort(() => Math.random() - 0.5).slice(0, 6);
+      const cfg = MEM_MODES[memDifficulty] || MEM_MODES.easy;
+      const pool = getGamePool(cfg.pairs).sort(() => Math.random() - 0.5).slice(0, cfg.pairs);
       const deck = [...pool, ...pool].sort(() => Math.random() - 0.5);
       memFlipped = [];
       memMoves = 0;
@@ -3679,13 +3774,20 @@
       memLock = false;
 
       const profile = getActiveProfile();
+      const bestKey = `bestMemory_${memDifficulty}`;
+      const bestVal = profile ? (profile[bestKey] || (memDifficulty === 'easy' ? profile.bestMemory : null)) : null;
+
+      document.getElementById('memPairs').textContent = `0/${cfg.pairs}`;
       document.getElementById('memMoves').textContent = '0';
-      document.getElementById('memBest').textContent = profile && profile.bestMemory ? `${profile.bestMemory} moves` : '--';
+      document.getElementById('memBest').textContent = bestVal ? `${bestVal} moves` : '--';
 
       const grid = document.getElementById('memoryGrid');
+      grid.classList.toggle('cols-6', cfg.cols === 6);
+      grid.style.gridTemplateColumns = `repeat(${cfg.cols}, 1fr)`;
+
       grid.innerHTML = deck.map((item, i) => `
-        <div class="mem-card" data-idx="${i}" data-id="${item.id}">
-          <div class="mem-back">${SVGIcons.sparkles(34)}</div>
+        <div class="mem-card" data-idx="${i}" data-id="${escapeHtml(String(item.id))}">
+          <div class="mem-back">${SVGIcons.sparkles(cfg.cols === 6 ? 24 : 34)}</div>
           <img src="${item.imageData}" alt="${escapeHtml(item.name)}" />
         </div>
       `).join('');
@@ -3709,16 +3811,18 @@
               memFlipped = [];
               memLock = false;
               memMatches++;
+              document.getElementById('memPairs').textContent = `${memMatches}/${cfg.pairs}`;
               SoundFX.playPop(740, 0.11);
 
               if (memMatches === pool.length) {
                 SoundFX.playWin();
-                if (profile && (!profile.bestMemory || memMoves < profile.bestMemory)) {
-                  profile.bestMemory = memMoves;
+                if (profile && (!bestVal || memMoves < bestVal)) {
+                  profile[bestKey] = memMoves;
+                  if (memDifficulty === 'easy') profile.bestMemory = memMoves;
                   await dbPut('profiles', profile);
                   document.getElementById('memBest').textContent = `${memMoves} moves`;
                 }
-                showToast(`Matched all pairs in ${memMoves} moves!`);
+                showToast(`Cleared ${memDifficulty.toUpperCase()} in ${memMoves} moves!`);
               }
             } else {
               setTimeout(() => {
@@ -3733,25 +3837,38 @@
       });
     }
 
-    function initShowdownGame() {
-      const pool = getGamePool(4).sort(() => Math.random() - 0.5).slice(0, 6);
-      state.showdown = { contenders: pool, currentChamp: pool[0], nextIdx: 1 };
+    function initShowdownGame(roundCount = 8) {
+      const pool = getGamePool(roundCount).sort(() => Math.random() - 0.5).slice(0, roundCount);
+      state.showdown = {
+        contenders: pool,
+        currentChamp: pool[0],
+        nextIdx: 1,
+        wins: 0
+      };
       renderShowdownStep();
     }
 
     function renderShowdownStep() {
       const box = document.getElementById('showdownContainer');
-      const { contenders, currentChamp, nextIdx } = state.showdown;
+      const { contenders, currentChamp, nextIdx, wins } = state.showdown;
+      const totalRounds = contenders.length - 1;
 
       if (nextIdx >= contenders.length) {
         SoundFX.playWin();
         box.innerHTML = `
           <div style="text-align: center; padding: 16px;">
             <div style="margin-bottom: 6px;">${SVGIcons.trophy(54)}</div>
-            <h3 style="font-size: 27px; color: var(--primary); margin: 4px 0;">Champion Squishy!</h3>
-            <img src="${currentChamp.imageData}" style="width: 215px; height: 215px; object-fit: cover; border-radius: 28px; border: 4px solid var(--yellow); box-shadow: var(--shadow-md); margin: 12px 0;" />
+            <h3 style="font-size: 27px; color: var(--primary); margin: 4px 0;">Grand Champion Squishy!</h3>
+            <div style="font-size: 13.5px; font-weight: 800; color: var(--text-muted); margin-bottom: 8px;">
+              Survived ${totalRounds} rounds • Defended title ${wins} time${wins === 1 ? '' : 's'}
+            </div>
+            <img src="${currentChamp.imageData}" style="width: 215px; height: 215px; object-fit: cover; border-radius: 28px; border: 4px solid var(--yellow); box-shadow: var(--shadow-md); margin: 8px 0 12px;" />
             <div class="brand-font" style="font-size: 24px;">${escapeHtml(currentChamp.name)}</div>
-            <button class="btn btn-primary" style="margin-top: 16px;" onclick="initShowdownGame()">${SVGIcons.trade(18)} <span>Play Another Showdown</span></button>
+            <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+              <button class="btn btn-soft" onclick="initShowdownGame(5)">5 Rounds</button>
+              <button class="btn btn-primary" onclick="initShowdownGame(8)">8 Rounds</button>
+              <button class="btn btn-secondary" onclick="initShowdownGame(11)">11 Rounds</button>
+            </div>
           </div>
         `;
         return;
@@ -3759,16 +3876,23 @@
 
       const challenger = contenders[nextIdx];
       box.innerHTML = `
+        <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+          <button type="button" class="mem-mode-btn ${totalRounds === 4 ? 'active' : ''}" onclick="initShowdownGame(5)">4 Rounds</button>
+          <button type="button" class="mem-mode-btn ${totalRounds === 7 ? 'active' : ''}" onclick="initShowdownGame(8)">7 Rounds</button>
+          <button type="button" class="mem-mode-btn ${totalRounds === 10 ? 'active' : ''}" onclick="initShowdownGame(11)">10 Rounds</button>
+        </div>
         <div style="text-align: center; font-weight: 800; color: var(--text-muted); margin-bottom: 12px;">
-          Round ${nextIdx} of ${contenders.length - 1}
+          Round ${nextIdx} of ${totalRounds} • Reigning Champ Wins: <span style="color:var(--primary-dark);">${wins}</span>
         </div>
         <div class="showdown-arena">
           <div class="showdown-contender" onclick="pickShowdownWinner('champ')">
+            <span class="mini-tag t-yellow" style="margin-bottom:8px;">Reigning Champ</span>
             <img src="${currentChamp.imageData}" alt="${escapeHtml(currentChamp.name)}" />
             <div class="brand-font" style="font-size: 19px;">${escapeHtml(currentChamp.name)}</div>
           </div>
           <div class="vs-badge">VS</div>
           <div class="showdown-contender" onclick="pickShowdownWinner('challenger')">
+            <span class="mini-tag t-mint" style="margin-bottom:8px;">Challenger #${nextIdx + 1}</span>
             <img src="${challenger.imageData}" alt="${escapeHtml(challenger.name)}" />
             <div class="brand-font" style="font-size: 19px;">${escapeHtml(challenger.name)}</div>
           </div>
@@ -3780,6 +3904,9 @@
       SoundFX.playPop(620, 0.09);
       if (who === 'challenger') {
         state.showdown.currentChamp = state.showdown.contenders[state.showdown.nextIdx];
+        state.showdown.wins = 1;
+      } else {
+        state.showdown.wins = (state.showdown.wins || 0) + 1;
       }
       state.showdown.nextIdx++;
       renderShowdownStep();
@@ -3792,7 +3919,7 @@
       const canvas = document.getElementById('wheelCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const items = getGamePool(6).slice(0, 8);
+      const items = getGamePool(8).slice(0, 8);
       const colors = ['#FF7BB5', '#4FD9BD', '#FFD15C', '#A182FF', '#FF9472', '#64D2FF', '#FF99C8', '#7CE8C8'];
       const slice = (2 * Math.PI) / items.length;
 
@@ -3832,15 +3959,28 @@
       ctx.restore();
     }
 
+    async function claimWheelBonusTap(squishId, bonusTaps) {
+      const s = state.squishies.find(x => x.id === squishId);
+      if (!s) {
+        launchInLab(squishId);
+        return;
+      }
+      s.squishTaps = (s.squishTaps || 0) + bonusTaps;
+      await dbPut('squishies', s);
+      SoundFX.playWin();
+      renderVault();
+      showToast(`+${bonusTaps} bonus squishes added to ${s.name}!`);
+    }
+
     function spinWheel() {
       if (wheelSpinning) return;
       wheelSpinning = true;
-      document.getElementById('wheelResult').textContent = '';
-      const items = getGamePool(6).slice(0, 8);
-      const extraSpin = (5 + Math.random() * 4) * Math.PI * 2;
+      document.getElementById('wheelResult').innerHTML = '';
+      const items = getGamePool(8).slice(0, 8);
+      const extraSpin = (6 + Math.random() * 4) * Math.PI * 2;
       const startAngle = wheelAngle;
       const targetAngle = startAngle + extraSpin;
-      const duration = 2600;
+      const duration = 2700;
       const startTime = performance.now();
 
       function animate(now) {
@@ -3859,14 +3999,35 @@
           const normalized = ((1.5 * Math.PI - (wheelAngle % (2 * Math.PI))) + 2 * Math.PI) % (2 * Math.PI);
           const winIdx = Math.floor(normalized / slice) % items.length;
           const winner = items[winIdx];
-          const challenges = [
-            'Give it 10 big squishes in the Squish Lab!',
-            'Show off your squishy and rate its scent!',
-            'Snap a brand-new photo of it today!',
-            'Squish of the Day — put it on display!'
+          const isRealOwned = state.squishies.some(s => s.id === winner.id && s.ownerId === state.activeProfileId);
+
+          const perks = [
+            {
+              text: 'Bonus +15 Squish Taps!',
+                            btnHtml: isRealOwned
+                ? `<button type="button" class="btn btn-secondary btn-sm" style="flex:initial; margin-top:10px;" onclick='claimWheelBonusTap(${escapeHtml(JSON.stringify(winner.id))}, 15)'>${SVGIcons.sparkles(16)} <span>Claim +15 Squishes</span></button>`
+                : `<button type="button" class="btn btn-primary btn-sm" style="flex:initial; margin-top:10px;" onclick='launchInLab(${escapeHtml(JSON.stringify(winner.id))})'>${SVGIcons.lab(16)} <span>Test in Squish Lab</span></button>`
+            },
+            {
+              text: 'Spotlight in the Squish Lab!',
+              btnHtml: `<button type="button" class="btn btn-primary btn-sm" style="flex:initial; margin-top:10px;" onclick="launchInLab('${escapeHtml(winner.id)}')">${SVGIcons.lab(16)} <span>Open in Squish Lab</span></button>`
+            },
+            {
+              text: 'Showdown Wildcard Entry!',
+              btnHtml: `<button type="button" class="btn btn-purple btn-sm" style="flex:initial; margin-top:10px;" onclick="document.querySelector('.game-card-tab[data-game=showdown]').click()">${SVGIcons.trophy(16)} <span>Start Showdown</span></button>`
+            },
+            {
+              text: 'Scent & Rise Check: Test its bounce speed!',
+              btnHtml: `<button type="button" class="btn btn-primary btn-sm" style="flex:initial; margin-top:10px;" onclick="launchInLab('${escapeHtml(winner.id)}')">${SVGIcons.lab(16)} <span>Watch Rise Speed</span></button>`
+            }
           ];
-          const chal = challenges[Math.floor(Math.random() * challenges.length)];
-          document.getElementById('wheelResult').innerHTML = `Landed on <strong>${escapeHtml(winner.name)}</strong>!<br/><span style="color:var(--text); font-size:14px;">Challenge: ${chal}</span>`;
+
+          const perk = perks[Math.floor(Math.random() * perks.length)];
+          document.getElementById('wheelResult').innerHTML = `
+            <div>Landed on <strong>${escapeHtml(winner.name)}</strong>!</div>
+            <div style="color:var(--text); font-size:14px; margin-top:4px;">Prize: ${perk.text}</div>
+            <div>${perk.btnHtml}</div>
+          `;
         }
       }
       requestAnimationFrame(animate);
