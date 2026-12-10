@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="SquishVault" />
   <meta name="theme-color" content="#FF549E" />
   <title>SquishVault — Collect, Trade & Squish!</title>
-    <link rel="icon" type="image/png" href="./appicon.png" />
+  <link rel="icon" type="image/png" href="./appicon.png" />
   <link rel="apple-touch-icon" href="./appicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -959,7 +959,7 @@
       box-shadow: var(--shadow-md);
     }
 
-        .custom-entry-row {
+    .custom-entry-row {
       display: none;
       gap: 8px;
       margin-top: 10px;
@@ -1217,7 +1217,7 @@
       transition: transform 0.14s ease;
     }
 
-        .avatar-opt-btn.selected {
+    .avatar-opt-btn.selected {
       border-color: var(--primary);
       background: var(--primary-light);
       transform: scale(1.08);
@@ -1343,7 +1343,7 @@
     <div class="auth-inner">
       <div class="auth-brand-banner">
         <div class="auth-logo-wrap">
-                   <img src="./squishvaultlogo.png" alt="SquishVault Logo" class="auth-logo-img" />
+          <img src="./squishvalutlogo.png" alt="SquishVault Logo" class="auth-logo-img" />
         </div>
         <div id="authSubtitle" class="auth-subtitle-pill">
           Who's Squishing Today?
@@ -1420,7 +1420,7 @@
     <div class="rainbow-bar"></div>
     <div class="header-inner">
       <div class="brand" onclick="switchView('vault')">
-                <img src="./squishvaultlogo.png" alt="SquishVault" class="header-logo-img" />
+        <img src="./squishvalutlogo.png" alt="SquishVault" class="header-logo-img" />
         <div class="brand-sub">Collect • Trade • Squish</div>
       </div>
 
@@ -1549,7 +1549,7 @@
     <section id="view-games" class="view-section">
       <div class="game-tabs" id="gameTabs"></div>
 
-            <!-- Game 1: Memory Match -->
+      <!-- Game 1: Memory Match -->
       <div id="game-memory" class="form-card" style="max-width: 660px;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
           <div>
@@ -1667,7 +1667,7 @@
         <label class="form-label">New 4-Digit PIN</label>
         <input type="tel" inputmode="numeric" maxlength="4" id="resetNewPinInput" class="mini-pin-input" placeholder="0000" />
       </div>
-            <button type="button" class="btn btn-primary" id="confirmResetPinBtn" style="width: 100%; padding: 13px; font-size: 16px;">Save New PIN</button>
+      <button type="button" class="btn btn-primary" id="confirmResetPinBtn" style="width: 100%; padding: 13px; font-size: 16px;">Save New PIN</button>
     </div>
   </div>
 
@@ -1994,7 +1994,7 @@
         <circle cx="20" cy="12" r="2.8" fill="#FF477E"/>
       </svg></span>`,
 
-            avatar_star: (sz = 26) => `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 40 40" width="${sz}" height="${sz}">
+      avatar_star: (sz = 26) => `<span class="ico" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 40 40" width="${sz}" height="${sz}">
         <circle cx="20" cy="20" r="19" fill="#E6F4FF"/>
         <path d="M20 7l3.8 7.8 8.6 1.2-6.2 6 1.5 8.5L20 26.5l-7.7 4 1.5-8.5-6.2-6 8.6-1.2z" fill="#FFB82E"/>
         <circle cx="17.5" cy="20" r="1.4" fill="#2A203B"/>
@@ -2357,7 +2357,7 @@
     })();
 
     /* ==========================================================================
-       3. KAWAII VECTOR STARTER ART & PADDED IPAD HOME SCREEN ICON
+       3. KAWAII VECTOR STARTER ART (12 UNIQUE CHARACTERS FOR GAME VARIETY)
        ========================================================================== */
     function makeStarterArt(bg1, bg2, type = 'bun') {
       let characterSvg = '';
@@ -2393,6 +2393,99 @@
           <ellipse cx="200" cy="248" rx="11" ry="7" fill="#2A203B"/>
           <ellipse cx="136" cy="252" rx="15" ry="8" fill="#FF87BE" opacity="0.6"/>
           <ellipse cx="264" cy="252" rx="15" ry="8" fill="#FF87BE" opacity="0.6"/>
+        `;
+      } else if (type === 'bunny') {
+        characterSvg = `
+          <rect x="132" y="65" width="38" height="115" rx="19" fill="#FFFFFF"/>
+          <rect x="142" y="82" width="18" height="82" rx="9" fill="#FFB3D6"/>
+          <rect x="230" y="65" width="38" height="115" rx="19" fill="#FFFFFF"/>
+          <rect x="240" y="82" width="18" height="82" rx="9" fill="#FFB3D6"/>
+          <ellipse cx="200" cy="245" rx="112" ry="92" fill="#FFFFFF"/>
+          <circle cx="162" cy="238" r="11" fill="#2A203B"/><circle cx="238" cy="238" r="11" fill="#2A203B"/>
+          <circle cx="166" cy="234" r="4" fill="#FFFFFF"/><circle cx="242" cy="234" r="4" fill="#FFFFFF"/>
+          <ellipse cx="200" cy="256" rx="10" ry="7" fill="#FF549E"/>
+          <ellipse cx="138" cy="258" rx="16" ry="9" fill="#FF87BE" opacity="0.6"/>
+          <ellipse cx="262" cy="258" rx="16" ry="9" fill="#FF87BE" opacity="0.6"/>
+        `;
+      } else if (type === 'axolotl') {
+        characterSvg = `
+          <ellipse cx="92" cy="185" rx="34" ry="16" fill="#FF549E"/>
+          <ellipse cx="82" cy="228" rx="38" ry="16" fill="#FF549E"/>
+          <ellipse cx="94" cy="270" rx="34" ry="16" fill="#FF549E"/>
+          <ellipse cx="308" cy="185" rx="34" ry="16" fill="#FF549E"/>
+          <ellipse cx="318" cy="228" rx="38" ry="16" fill="#FF549E"/>
+          <ellipse cx="306" cy="270" rx="34" ry="16" fill="#FF549E"/>
+          <ellipse cx="200" cy="228" rx="112" ry="94" fill="#FFC2E2"/>
+          <circle cx="160" cy="220" r="11" fill="#2A203B"/><circle cx="240" cy="220" r="11" fill="#2A203B"/>
+          <circle cx="164" cy="216" r="4" fill="#FFFFFF"/><circle cx="244" cy="216" r="4" fill="#FFFFFF"/>
+          <path d="M185 245 Q200 262 215 245" stroke="#2A203B" stroke-width="7" stroke-linecap="round" fill="none"/>
+        `;
+      } else if (type === 'frog') {
+        characterSvg = `
+          <circle cx="145" cy="145" r="42" fill="#4CD97B"/>
+          <circle cx="255" cy="145" r="42" fill="#4CD97B"/>
+          <circle cx="145" cy="145" r="22" fill="#FFFFFF"/>
+          <circle cx="255" cy="145" r="22" fill="#FFFFFF"/>
+          <circle cx="145" cy="145" r="11" fill="#2A203B"/>
+          <circle cx="255" cy="145" r="11" fill="#2A203B"/>
+          <ellipse cx="200" cy="240" rx="118" ry="90" fill="#4CD97B"/>
+          <ellipse cx="140" cy="242" rx="18" ry="10" fill="#FF87BE"/>
+          <ellipse cx="260" cy="242" rx="18" ry="10" fill="#FF87BE"/>
+          <path d="M174 245 Q200 272 226 245" stroke="#2A203B" stroke-width="7" stroke-linecap="round" fill="none"/>
+        `;
+      } else if (type === 'bear') {
+        characterSvg = `
+          <circle cx="122" cy="148" r="36" fill="#C68B59"/>
+          <circle cx="122" cy="148" r="18" fill="#FFE6C7"/>
+          <circle cx="278" cy="148" r="36" fill="#C68B59"/>
+          <circle cx="278" cy="148" r="18" fill="#FFE6C7"/>
+          <ellipse cx="200" cy="232" rx="114" ry="94" fill="#D99B66"/>
+          <ellipse cx="200" cy="254" rx="44" ry="32" fill="#FFF4E4"/>
+          <circle cx="160" cy="215" r="11" fill="#2A203B"/><circle cx="240" cy="215" r="11" fill="#2A203B"/>
+          <circle cx="164" cy="211" r="4" fill="#FFFFFF"/><circle cx="244" cy="211" r="4" fill="#FFFFFF"/>
+          <ellipse cx="200" cy="244" rx="13" ry="9" fill="#5C3A21"/>
+        `;
+      } else if (type === 'fox') {
+        characterSvg = `
+          <polygon points="108,200 126,95 188,160" fill="#FF7A3D"/>
+          <polygon points="292,200 274,95 212,160" fill="#FF7A3D"/>
+          <ellipse cx="200" cy="235" rx="114" ry="92" fill="#FF7A3D"/>
+          <path d="M90 235 Q145 295 200 265 Q255 295 310 235 Q285 322 200 325 Q115 322 90 235 Z" fill="#FFFFFF"/>
+          <circle cx="160" cy="220" r="11" fill="#2A203B"/><circle cx="240" cy="220" r="11" fill="#2A203B"/>
+          <circle cx="164" cy="216" r="4" fill="#FFFFFF"/><circle cx="244" cy="216" r="4" fill="#FFFFFF"/>
+          <ellipse cx="200" cy="252" rx="13" ry="9" fill="#2A203B"/>
+        `;
+      } else if (type === 'boba') {
+        characterSvg = `
+          <rect x="212" y="62" width="28" height="85" rx="12" transform="rotate(14 220 100)" fill="#FF549E"/>
+          <path d="M124 145 L276 145 L258 320 Q256 335 240 335 L160 335 Q144 335 142 320 Z" fill="#F5CFA0"/>
+          <rect x="112" y="132" width="176" height="26" rx="13" fill="#8763FF"/>
+          <circle cx="168" cy="215" r="10" fill="#2A203B"/><circle cx="232" cy="215" r="10" fill="#2A203B"/>
+          <path d="M188 232 Q200 245 212 232" stroke="#2A203B" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <circle cx="166" cy="295" r="14" fill="#4A2C2A"/>
+          <circle cx="200" cy="305" r="14" fill="#4A2C2A"/>
+          <circle cx="234" cy="295" r="14" fill="#4A2C2A"/>
+        `;
+      } else if (type === 'dino') {
+        characterSvg = `
+          <polygon points="182,126 200,78 218,126" fill="#FFB82E"/>
+          <polygon points="130,152 138,104 168,136" fill="#FFB82E"/>
+          <polygon points="270,152 262,104 232,136" fill="#FFB82E"/>
+          <ellipse cx="200" cy="236" rx="114" ry="96" fill="#38D3B3"/>
+          <circle cx="162" cy="224" r="11" fill="#2A203B"/><circle cx="238" cy="224" r="11" fill="#2A203B"/>
+          <circle cx="166" cy="220" r="4" fill="#FFFFFF"/><circle cx="242" cy="220" r="4" fill="#FFFFFF"/>
+          <ellipse cx="140" cy="248" rx="16" ry="9" fill="#FF87BE"/>
+          <ellipse cx="260" cy="248" rx="16" ry="9" fill="#FF87BE"/>
+          <path d="M184 252 Q200 270 216 252" stroke="#2A203B" stroke-width="7" stroke-linecap="round" fill="none"/>
+        `;
+      } else if (type === 'cupcake') {
+        characterSvg = `
+          <polygon points="118,225 282,225 256,332 144,332" fill="#2AC9A9"/>
+          <path d="M104 228 Q104 132 200 132 Q296 132 296 228 Z" fill="#FF87BE"/>
+          <circle cx="200" cy="112" r="24" fill="#FF477E"/>
+          <circle cx="168" cy="200" r="10" fill="#2A203B"/><circle cx="232" cy="200" r="10" fill="#2A203B"/>
+          <circle cx="171" cy="197" r="3.5" fill="#FFFFFF"/><circle cx="235" cy="197" r="3.5" fill="#FFFFFF"/>
+          <path d="M188 214 Q200 226 212 214" stroke="#2A203B" stroke-width="6" stroke-linecap="round" fill="none"/>
         `;
       } else {
         characterSvg = `
@@ -2495,7 +2588,7 @@
       'unscented': { label: 'Unscented', icon: 'unscented' }
     };
 
-        const SOURCE_META = {
+    const SOURCE_META = {
       'store': { label: 'Store', icon: 'store' },
       'gift': { label: 'Gift', icon: 'gift' },
       'trade': { label: 'Trade', icon: 'trade' },
@@ -2783,7 +2876,7 @@
       renderCreateProfilePickers();
     }
 
-        function renderCreateProfilePickers() {
+    function renderCreateProfilePickers() {
       const avBox = document.getElementById('newProfAvatars');
       avBox.style.display = 'block';
       avBox.innerHTML = `
@@ -3182,7 +3275,7 @@
       if (list.length === 0) {
         grid.innerHTML = `
           <div class="empty-state" style="grid-column: 1 / -1;">
-                       <img src="./squishvaultlogo.png" alt="SquishVault" style="width: 150px; height: auto; margin: 0 auto 10px; display: block; filter: drop-shadow(0 6px 14px rgba(90,56,212,0.16));" />
+            <img src="./squishvalutlogo.png" alt="SquishVault" style="width: 150px; height: auto; margin: 0 auto 10px; display: block; filter: drop-shadow(0 6px 14px rgba(90,56,212,0.16));" />
             <h3 style="font-size: 23px; margin-bottom: 6px;">Nothing on this shelf yet!</h3>
             <p style="color: var(--text-muted); font-weight: 700; margin-bottom: 16px;">
               Tap "Add Squish" below to snap a photo of a squishy and add it to ${escapeHtml(getActiveProfile().name)}'s vault.
@@ -3193,7 +3286,7 @@
         return;
       }
 
-            grid.innerHTML = list.map(s => {
+      grid.innerHTML = list.map(s => {
         const rise = getRiseInfo(s.riseSpeed);
         const scent = getScentInfo(s.scent);
         const source = getSourceInfo(s.source);
@@ -3230,7 +3323,7 @@
       if (!s) return;
       SoundFX.playPop(500, 0.07);
 
-            const others = getOtherProfiles();
+      const others = getOtherProfiles();
       const rise = getRiseInfo(s.riseSpeed);
       const scent = getScentInfo(s.scent);
       const source = getSourceInfo(s.source);
@@ -3267,7 +3360,7 @@
         ` : ''}
 
         <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 18px;">
-                    <button class="btn btn-primary" onclick='closeDetailModal(); launchInLab(${escapeHtml(JSON.stringify(s.id))});'>${SVGIcons.lab(20)} <span>Play With in Squish Lab</span></button>
+          <button class="btn btn-primary" onclick='closeDetailModal(); launchInLab(${escapeHtml(JSON.stringify(s.id))});'>${SVGIcons.lab(20)} <span>Play With in Squish Lab</span></button>
 
           ${s.status === 'wishlist' ? `
             <button class="btn btn-secondary" onclick="markWishlistOwned('${s.id}')">${SVGIcons.check(20)} <span>I Got It! Move to My Squad</span></button>
@@ -3379,7 +3472,7 @@
         <button type="button" class="star-btn active" data-val="${v}">${SVGIcons.star(28, true)}</button>
       `).join('');
 
-                  function setupCustomOptionPicker(containerId, key, presetMap, fallbackIcon, placeholder) {
+      function setupCustomOptionPicker(containerId, key, presetMap, fallbackIcon, placeholder) {
         const box = document.getElementById(containerId);
         let customRow = box.nextElementSibling;
         if (!customRow || !customRow.classList.contains('custom-entry-row')) {
@@ -3558,7 +3651,7 @@
         state.newForm.imageData = '';
         preview.style.display = 'none';
         prompt.style.display = 'block';
-                fileInput.value = '';
+        fileInput.value = '';
         document.getElementById('squishNameInput').value = '';
         document.getElementById('squishNoteInput').value = '';
         state.newForm.rating = 5;
@@ -3596,7 +3689,7 @@
       }
       select.value = state.labSquishId;
 
-            const current = owned.find(s => s.id === state.labSquishId);
+      const current = owned.find(s => s.id === state.labSquishId);
       const rise = getRiseInfo(current.riseSpeed);
       const scent = getScentInfo(current.scent);
 
@@ -3633,7 +3726,7 @@
         pctTxt.textContent = pct + '%';
       }
 
-            function tick() {
+      function tick() {
         const current = state.squishies.find(s => s.id === state.labSquishId);
         const riseMs = getRiseInfo(current?.riseSpeed).ms || 1800;
 
@@ -3699,7 +3792,7 @@
         };
       });
 
-            document.getElementById('newMemoryBtn').onclick = () => {
+      document.getElementById('newMemoryBtn').onclick = () => {
         SoundFX.playPop(560, 0.07);
         initMemoryGame();
       };
@@ -3719,36 +3812,42 @@
 
     function getGamePool(minCount = 12) {
       const mine = getMySquishies().filter(s => s.status !== 'traded');
-      const seenNames = new Set(mine.map(s => (s.name || '').toLowerCase()));
-      const pool = [...mine];
+      const seenNames = new Set();
+      const seenImages = new Set();
+      const pool = [];
+
+      for (const s of mine) {
+        const nameKey = (s.name || '').toLowerCase().trim();
+        if (seenImages.has(s.imageData)) continue;
+        pool.push(s);
+        if (nameKey) seenNames.add(nameKey);
+        seenImages.add(s.imageData);
+      }
 
       const backups = [
-        { id: 'b1', name: 'Mochi Bunny', imageData: makeStarterArt('#FFD1E3', '#FF9EC4', 'bun') },
+        { id: 'b1', name: 'Strawberry Bun', imageData: makeStarterArt('#FFD1E3', '#FF9EC4', 'bun') },
         { id: 'b2', name: 'Peachy Cat', imageData: makeStarterArt('#FFE6B8', '#FFCA7A', 'cat') },
         { id: 'b3', name: 'Berry Panda', imageData: makeStarterArt('#E5D9FF', '#BFA8FF', 'panda') },
         { id: 'b4', name: 'Mint Donut', imageData: makeStarterArt('#CFF7EC', '#8AE6CE', 'donut') },
-        { id: 'b5', name: 'Sunset Bun', imageData: makeStarterArt('#FFE0D1', '#FFB18C', 'bun') },
-        { id: 'b6', name: 'Lemon Cat', imageData: makeStarterArt('#FFF4C2', '#FFE07D', 'cat') },
-        { id: 'b7', name: 'Lavender Panda', imageData: makeStarterArt('#F3E5FF', '#D1A8FF', 'panda') },
-        { id: 'b8', name: 'Strawberry Donut', imageData: makeStarterArt('#FFE0EC', '#FF9EC4', 'donut') },
-        { id: 'b9', name: 'Sky Cloud Bun', imageData: makeStarterArt('#DCF2FF', '#99D6FF', 'bun') },
-        { id: 'b10', name: 'Coral Kitty', imageData: makeStarterArt('#FFE2DE', '#FFA699', 'cat') },
-        { id: 'b11', name: 'Pistachio Panda', imageData: makeStarterArt('#E3F9E5', '#A3E6A8', 'panda') },
-        { id: 'b12', name: 'Caramel Donut', imageData: makeStarterArt('#FFF0D6', '#F5C27A', 'donut') }
+        { id: 'b5', name: 'Cotton Bunny', imageData: makeStarterArt('#FCE4FF', '#E5A8FF', 'bunny') },
+        { id: 'b6', name: 'Pink Axolotl', imageData: makeStarterArt('#FFE0F0', '#FF94C8', 'axolotl') },
+        { id: 'b7', name: 'Sunny Frog', imageData: makeStarterArt('#E3FCEB', '#98EBB2', 'frog') },
+        { id: 'b8', name: 'Honey Bear', imageData: makeStarterArt('#FFF1D6', '#F5C689', 'bear') },
+        { id: 'b9', name: 'Coral Fox', imageData: makeStarterArt('#FFE4D6', '#FFA882', 'fox') },
+        { id: 'b10', name: 'Taro Boba', imageData: makeStarterArt('#EDE7FF', '#C4B0FF', 'boba') },
+        { id: 'b11', name: 'Aqua Dino', imageData: makeStarterArt('#DCF7FF', '#8CE0FA', 'dino') },
+        { id: 'b12', name: 'Cherry Cupcake', imageData: makeStarterArt('#FFE2E6', '#FF9EAA', 'cupcake') }
       ];
 
       for (const b of backups) {
         if (pool.length >= minCount) break;
-        if (!seenNames.has(b.name.toLowerCase())) {
+        if (!seenNames.has(b.name.toLowerCase()) && !seenImages.has(b.imageData)) {
           pool.push(b);
           seenNames.add(b.name.toLowerCase());
+          seenImages.add(b.imageData);
         }
       }
-      let idx = 0;
-      while (pool.length < minCount && idx < backups.length) {
-        pool.push({ ...backups[idx], id: backups[idx].id + '_extra_' + idx });
-        idx++;
-      }
+
       return pool;
     }
 
@@ -4004,7 +4103,7 @@
           const perks = [
             {
               text: 'Bonus +15 Squish Taps!',
-                            btnHtml: isRealOwned
+              btnHtml: isRealOwned
                 ? `<button type="button" class="btn btn-secondary btn-sm" style="flex:initial; margin-top:10px;" onclick='claimWheelBonusTap(${escapeHtml(JSON.stringify(winner.id))}, 15)'>${SVGIcons.sparkles(16)} <span>Claim +15 Squishes</span></button>`
                 : `<button type="button" class="btn btn-primary btn-sm" style="flex:initial; margin-top:10px;" onclick='launchInLab(${escapeHtml(JSON.stringify(winner.id))})'>${SVGIcons.lab(16)} <span>Test in Squish Lab</span></button>`
             },
@@ -4036,7 +4135,7 @@
     /* ==========================================================================
        13. SETTINGS, DELETE PROFILE & PARENT JSON BACKUP / RESTORE
        ========================================================================== */
-        let avatarTargetMode = 'draft';
+    let avatarTargetMode = 'draft';
     let studioDraftArr = [0, 0, 1, 0, 0, 1];
     let studioActiveTab = 'bg';
 
@@ -4450,10 +4549,11 @@
         if (e.target.id === 'resetPinModal') document.getElementById('resetPinModal').classList.remove('open');
       };
 
-            setupAddForm();
+      setupAddForm();
       setupArcade();
-      setupBackupHandlers();
       setupAvatarStudioHandlers();
+      setupBackupHandlers();
+
       openAuthGate();
     }
 
